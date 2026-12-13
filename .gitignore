@@ -51,3 +51,6 @@ blob-report/
 # graphify knowledge graph output
 graphify-out/
 
+# local scratch notes and drafts (durable tickets live in docs/issues/)
+.scratch/
+

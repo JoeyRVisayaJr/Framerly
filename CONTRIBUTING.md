@@ -2,7 +2,7 @@
 
 ## Domain language
 
-Use the terms in `GLOSSARY.md` in code, tests, and UI strings: Frame, Picture,
+Use the terms in `docs/GLOSSARY.md` in code, tests, and UI strings: Frame, Picture,
 Batch, Framed Picture, Aperture, Aperture Calibration, Auto-Centering, Subject
 Detection, Crop Mode, Adjustment Modal, Visual Grid, Batch Export.
 
@@ -20,12 +20,12 @@ Match the style in `src/lib/framing.ts`. Unexported helpers are exempt.
 
 Test behavior through public interfaces, never internals. The agreed seams,
 what each catches, and the Testing Library convention are defined once in
-Testing Decisions in `.scratch/framerly/spec.md`. Follow that section; this
+Testing Decisions in `docs/issues/framerly/spec.md`. Follow that section; this
 file does not restate it.
 
 ## Review
 
-`CODING_STANDARDS.md` holds the reviewer-enforced rules (judgement calls CI
+`docs/CODING_STANDARDS.md` holds the reviewer-enforced rules (judgement calls CI
 cannot check). It is read during code review, not implementation.
 
 ## Local guards
@@ -46,7 +46,7 @@ guards to the script, not to CI.
 
 ## Issues and specs
 
-Issues and the spec live as local markdown under `.scratch/`
+Issues and the spec live as markdown under `docs/issues/`
 (see `docs/agents/issue-tracker.md`). When a ticket is done, check off its
 acceptance boxes, set its `Status:` to `done`, and append a dated `## Comments`
 entry with the outcome and commit SHA.

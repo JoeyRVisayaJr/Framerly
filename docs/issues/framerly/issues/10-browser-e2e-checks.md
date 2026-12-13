@@ -14,7 +14,7 @@
 - [x] Pixel assertions verified to fail on a wrong render (tampered expectation ran once and failed as expected)
 - [x] Repo guards (`scripts/check-guards.sh`) scan `e2e/` and `playwright.config.ts`
 - [x] CI gains an `e2e` job that builds the production bundle and serves it via `vite preview`
-- [x] Seam 4 recorded in `.scratch/framerly/spec.md` Testing Decisions; `CONTRIBUTING.md` workflow updated
+- [x] Seam 4 recorded in `docs/issues/framerly/spec.md` Testing Decisions; `CONTRIBUTING.md` workflow updated
 
 ## Out of scope (leave for later tickets)
 

@@ -14,7 +14,7 @@ fi
 if grep -rniE --include='*.ts' --include='*.tsx' --include='*.css' \
     -e 'overlay' -e 'template' -e 'photo' -e 'gallery' -e 'album' \
     -e 'cutout' -e 'mask' -e 'asset' -e 'snap' $GUARD_PATHS; then
-  echo 'Found glossary avoid-words in src/, e2e/, or playwright.config.ts. Use the terms in GLOSSARY.md.'
+  echo 'Found glossary avoid-words in src/, e2e/, or playwright.config.ts. Use the terms in docs/GLOSSARY.md.'
   exit 1
 fi
 

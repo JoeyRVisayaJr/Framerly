@@ -76,6 +76,6 @@ Users can inspect all framed pictures at a glance in a responsive Visual Grid, m
 
 ## Further Notes
 
-- Domain vocabulary is formally documented in [GLOSSARY.md](file:///home/vsy_joey/Framerly/GLOSSARY.md).
+- Domain vocabulary is formally documented in [GLOSSARY.md](../../GLOSSARY.md).
 - Architectural rationale for client-side processing is documented in [docs/adr/0001-client-side-batch-processing.md](file:///home/vsy_joey/Framerly/docs/adr/0001-client-side-batch-processing.md).
 - Rationale for the two-tier rendering pipeline is documented in [docs/adr/0002-two-tier-rendering-pipeline.md](file:///home/vsy_joey/Framerly/docs/adr/0002-two-tier-rendering-pipeline.md).
