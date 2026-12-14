@@ -43,3 +43,19 @@ clone with `git config core.hooksPath githooks`.
 npm run build       # Typecheck and bundle with Vite
 npm run preview     # Preview production build locally
 ```
+
+## Hosted Sharing (optional)
+
+Framing, the Visual Grid, the Adjustment Modal, and Batch Export need no
+Account and no network. Publishing a Hosted Batch and opening a Shared Batch
+do, and both run on a Supabase project plus a Vercel project, with GitHub or
+Google used to sign in.
+
+`.env.example` lists the build-time variable names the hosted tier reads. The
+secret key stays in `.env` and the Edge Function's environment; it never
+reaches the browser bundle or the hosting build variables.
+
+Moving to Cloudflare Pages later is confined to the routing file that makes a
+Shared Batch address resolve: Vercel reads `vercel.json` rewrites, Cloudflare
+and Netlify read `_redirects`. The values, the OAuth application, and the
+Supabase allow-list all stay as they are.
