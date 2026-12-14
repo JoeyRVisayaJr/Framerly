@@ -54,3 +54,8 @@ graphify-out/
 # local scratch notes and drafts (durable tickets live in docs/issues/)
 .scratch/
 
+# local agent tooling: third-party skills and their lockfile stay on this machine
+.agents/
+skills-lock.json
+.graphifyignore
+
