@@ -2,7 +2,11 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -18,8 +22,8 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npx tsc --noEmit
       - run: npm test
+      # `build` runs `tsc --noEmit` first, so a separate typecheck step is redundant.
       - run: npm run build
       - name: Repo guards (typography + domain language)
         run: sh scripts/check-guards.sh
