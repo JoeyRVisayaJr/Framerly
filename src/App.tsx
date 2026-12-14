@@ -264,8 +264,8 @@ export default function App({ hostedStore = defaultHostedBatchStore }: AppProps 
           <div className="mt-4">
             <AccountControl
               account={account}
-              onSignIn={(provider) => void signIn(provider)}
-              onSignOut={() => void signOut()}
+              onSignIn={signIn}
+              onSignOut={signOut}
               error={accountError}
             />
           </div>

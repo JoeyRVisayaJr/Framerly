@@ -25,9 +25,9 @@ export interface UseHostedAccountResult {
   /** Error message from the last sign-in or sign-out attempt. */
   error: string | null
   /** Starts signing in with the chosen provider. */
-  signIn: (provider: SignInProvider) => Promise<void>
+  signIn: (provider: SignInProvider) => void
   /** Signs the current Organizer out. */
-  signOut: () => Promise<void>
+  signOut: () => void
 }
 
 function messageFromError(error: unknown, fallback: string): string {
@@ -77,28 +77,25 @@ export function useHostedAccount(options: UseHostedAccountOptions = {}): UseHost
     }
   }, [store])
 
+  const run = useCallback((action: () => Promise<void>, fallback: string) => {
+    setError(null)
+    void action().catch((caught: unknown) => {
+      setError(messageFromError(caught, fallback))
+    })
+  }, [])
+
   const signIn = useCallback(
-    async (provider: SignInProvider) => {
+    (provider: SignInProvider) => {
       if (!store) return
-      setError(null)
-      try {
-        await store.signIn(provider)
-      } catch (caught: unknown) {
-        setError(messageFromError(caught, 'Could not start sign-in.'))
-      }
+      run(() => store.signIn(provider), 'Could not start sign-in.')
     },
-    [store],
+    [run, store],
   )
 
-  const signOut = useCallback(async () => {
+  const signOut = useCallback(() => {
     if (!store) return
-    setError(null)
-    try {
-      await store.signOut()
-    } catch (caught: unknown) {
-      setError(messageFromError(caught, 'Could not sign out.'))
-    }
-  }, [store])
+    run(() => store.signOut(), 'Could not sign out.')
+  }, [run, store])
 
   return { account, loading, error, signIn, signOut }
 }

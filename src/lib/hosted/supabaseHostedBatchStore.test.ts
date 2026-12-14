@@ -22,7 +22,7 @@ function createStubClient(session: HostedAuthSession | null = null) {
   return {
     client,
     unsubscribe,
-    emitAccount: (next: HostedAuthSession | null) => listener?.('SIGNED_IN', next),
+    emitEvent: (event: string, next: HostedAuthSession | null) => listener?.(event, next),
   }
 }
 
@@ -112,18 +112,33 @@ describe('createSupabaseHostedBatchStore', () => {
   })
 
   it('reports Account changes until the subscription is stopped', () => {
-    const { client, emitAccount, unsubscribe } = createStubClient()
+    const { client, emitEvent, unsubscribe } = createStubClient()
     const store = createSupabaseHostedBatchStore(client)
     const listener = vi.fn()
     const stop = store.onAccountChange(listener)
 
-    emitAccount({ user: { id: 'u1', user_metadata: { full_name: 'Joey Visaya' } } })
+    emitEvent('SIGNED_IN', {
+      user: { id: 'u1', user_metadata: { full_name: 'Joey Visaya' } },
+    })
     expect(listener).toHaveBeenCalledWith({ id: 'u1', name: 'Joey Visaya' })
 
-    emitAccount(null)
+    emitEvent('SIGNED_OUT', null)
     expect(listener).toHaveBeenLastCalledWith(null)
 
     stop()
     expect(unsubscribe).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps the Account current when the session refreshes without a reload', () => {
+    const { client, emitEvent } = createStubClient()
+    const store = createSupabaseHostedBatchStore(client)
+    const listener = vi.fn()
+    store.onAccountChange(listener)
+
+    emitEvent('TOKEN_REFRESHED', {
+      user: { id: 'u1', user_metadata: { full_name: 'Joey Visaya' } },
+    })
+
+    expect(listener).toHaveBeenCalledWith({ id: 'u1', name: 'Joey Visaya' })
   })
 })

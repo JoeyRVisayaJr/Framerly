@@ -55,7 +55,7 @@ Add an optional hosted tier beside the existing tool, never inside its critical 
 
 - Supabase provides three services: Auth, Postgres, and Storage.
 - Auth uses GitHub and Google OAuth. No email sending, no passwords, no sign-up form of our own.
-- The Account name shown in the app comes from the provider's profile: `full_name` or `name`, then `user_name` for GitHub, then the email address.
+- The Account name shown in the app comes from the provider's profile: `full_name` or `name`, then `user_name` for GitHub, then the email address, then `Organizer`.
 - The web application stays a static build. One Edge Function is the only server-side code.
 - The static host is Vercel, serving at the root of a `vercel.app` origin. A later move to Cloudflare Pages is confined to one routing file: Vercel reads `vercel.json` rewrites, while Cloudflare and Netlify read `_redirects`. Nothing else in the app may depend on the host.
 - Configuration is two public values (project address, public key) supplied at build time. The service role key exists only in the Edge Function's environment and never in the browser bundle.

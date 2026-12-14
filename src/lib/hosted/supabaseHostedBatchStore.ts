@@ -1,18 +1,18 @@
 import type { HostedAccount, HostedBatchStore, SignInProvider } from './hostedBatchStore'
 
-/** Minimal user shape needed to derive the Account display name. */
+/** Minimal provider profile shape needed to derive the Account display name. */
 export interface HostedAuthUser {
   /** Supabase user id. */
   id: string
   /** Email address from the provider, when present. */
   email?: string | null
-  /** Profile metadata returned by the provider. */
+  /** Provider metadata attached to the Account. */
   user_metadata?: Record<string, unknown> | null
 }
 
 /** Minimal session shape needed to map an Account. */
 export interface HostedAuthSession {
-  /** The signed-in user. */
+  /** Provider record of the signed-in Organizer. */
   user: HostedAuthUser
 }
 
@@ -49,14 +49,17 @@ export interface SupabaseHostedBatchStoreOptions {
   redirectTo?: string
 }
 
+function textValue(value: unknown): string | null {
+  if (typeof value !== 'string') return null
+  const trimmed = value.trim()
+  return trimmed.length > 0 ? trimmed : null
+}
+
 function metadataText(
   metadata: Record<string, unknown> | null | undefined,
   key: string,
 ): string | null {
-  const value = metadata?.[key]
-  if (typeof value !== 'string') return null
-  const trimmed = value.trim()
-  return trimmed.length > 0 ? trimmed : null
+  return textValue(metadata?.[key])
 }
 
 function accountNameFromUser(user: HostedAuthUser): string {
@@ -65,11 +68,7 @@ function accountNameFromUser(user: HostedAuthUser): string {
     metadataText(metadata, 'full_name') ??
     metadataText(metadata, 'name') ??
     metadataText(metadata, 'user_name') ??
-    metadataText(metadata, 'preferred_username') ??
-    metadataText(metadata, 'email') ??
-    (typeof user.email === 'string' && user.email.trim().length > 0
-      ? user.email.trim()
-      : null) ??
+    textValue(user.email) ??
     'Organizer'
   )
 }
