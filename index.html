@@ -3,11 +3,51 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Framerly: Add a Frame to Event Photos in Bulk</title>
+    <meta
+      name="description"
+      content="Add one branded PNG frame to hundreds of event photos at once. Adjust any photo, then download a ZIP. Runs in your browser, with HEIC support."
+    />
+    <meta name="theme-color" content="#0a0a0a" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Framerly</title>
+
+    <!-- These tags need absolute addresses. Update them all if the public address changes. -->
+    <link rel="canonical" href="https://framerly-bay.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Framerly" />
+    <meta property="og:url" content="https://framerly-bay.vercel.app/" />
+    <meta property="og:title" content="Framerly: Add a Frame to Event Photos in Bulk" />
+    <meta
+      property="og:description"
+      content="Add one branded PNG frame to hundreds of event photos at once, right in your browser."
+    />
+    <meta property="og:image" content="https://framerly-bay.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Framerly showing event photos inside the same branded frame"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Framerly",
+        "url": "https://framerly-bay.vercel.app/",
+        "description": "Add one branded PNG frame to hundreds of event photos at once and download them as a ZIP.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript"
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      Framerly adds one branded frame to hundreds of event photos at once. It
+      runs in your browser, so please turn on JavaScript to use it.
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -57,7 +57,7 @@ Add an optional hosted tier beside the existing tool, never inside its critical 
 - Auth uses GitHub and Google OAuth. No email sending, no passwords, no sign-up form of our own.
 - The Account name shown in the app comes from the provider's profile: `full_name` or `name`, then `user_name` for GitHub, then the email address, then `Organizer`.
 - The web application stays a static build. One Edge Function is the only server-side code.
-- The static host is Vercel, serving at the root of a `vercel.app` origin. A later move to Cloudflare Pages is confined to one routing file: Vercel reads `vercel.json` rewrites, while Cloudflare and Netlify read `_redirects`. Nothing else in the app may depend on the host.
+- The static host is Vercel, serving at the root of a `vercel.app` origin. A later move to Cloudflare Pages is confined to one routing file: Vercel reads `vercel.json` rewrites, while Cloudflare and Netlify read `_redirects`. Nothing else in the app may depend on the host. One exception: the canonical and share-preview tags in `index.html` need the absolute public address, so update them when the address changes.
 - Configuration is two public values (project address, public key) supplied at build time. The service role key exists only in the Edge Function's environment and never in the browser bundle.
 - Supabase now issues publishable keys (`sb_publishable_...`) and secret keys (`sb_secret_...`). The "public key" and "service role key" above mean those, with the legacy `anon` and `service_role` JWT keys accepted as equivalents.
 
