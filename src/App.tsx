@@ -1,22 +1,25 @@
 import { useCallback, useRef, useState } from 'react'
+import { AccountControl } from './components/AccountControl'
 import { AdjustmentModal } from './components/AdjustmentModal'
 import { BatchDropzone } from './components/BatchDropzone'
 import { BatchExportDialog } from './components/BatchExportDialog'
 import { BatchExportProgress } from './components/BatchExportProgress'
 import { FrameUploader } from './components/FrameUploader'
 import { VisualGrid } from './components/VisualGrid'
-import type { AdjustmentInput, CropMode } from './lib/framing'
-import { downloadFramedPicture } from './lib/pictureExport'
+import type { AdjustmentInput, CropMode } from './lib/framing/framing'
+import { downloadFramedPicture } from './lib/picture/pictureExport'
 import {
   runBatchExport,
   type BatchExportFailure,
   type BatchExportProgressState,
   type BatchExportResult,
-} from './lib/batchExport'
-import type { PictureExportFormat } from './lib/exportFormat'
-import { isReadyPicture } from './lib/batchState'
+} from './lib/batch/batchExport'
+import type { PictureExportFormat } from './lib/picture/exportFormat'
+import { isReadyPicture } from './lib/batch/batchState'
 import { useBatchIngest } from './hooks/useBatchIngest'
 import { useFrameManager } from './hooks/useFrameManager'
+import { useHostedAccount } from './hooks/useHostedAccount'
+import { defaultHostedBatchStore, type HostedBatchStore } from './lib/hosted'
 
 function pictureCountLabel(count: number): string {
   return `${count} Picture${count === 1 ? '' : 's'}`
@@ -48,12 +51,21 @@ function describeBatchExportResult(result: BatchExportResult): string {
   return parts.join(' ')
 }
 
+/** Props for App. */
+export interface AppProps {
+  /**
+   * Hosted Batch store. Defaults to the store built from the two public hosted
+   * settings, or null when they are absent. Tests inject the in-memory fake.
+   */
+  hostedStore?: HostedBatchStore | null
+}
+
 /**
  * App: top-level wiring for the framing workflow: the FrameUploader with the
  * persistent Frame Preset Library, the Batch Dropzone, the Visual Grid with the
  * global Crop Mode toggle, and the Adjustment Modal for one Picture.
  */
-export default function App() {
+export default function App({ hostedStore = defaultHostedBatchStore }: AppProps = {}) {
   const {
     frame,
     presets,
@@ -67,6 +79,14 @@ export default function App() {
     handleClear,
     handleCalibrate,
   } = useFrameManager()
+
+  const {
+    account,
+    loading: accountLoading,
+    error: accountError,
+    signIn,
+    signOut,
+  } = useHostedAccount({ store: hostedStore })
 
   const [cropMode, setCropMode] = useState<CropMode>('crop-to-fill')
   const [adjustingId, setAdjustingId] = useState<string | null>(null)
@@ -240,6 +260,16 @@ export default function App() {
         <p className="mt-2 text-sm text-neutral-400">
           Upload a branded PNG Frame to begin. Its transparent area becomes the Aperture.
         </p>
+        {hostedStore && !accountLoading && (
+          <div className="mt-4">
+            <AccountControl
+              account={account}
+              onSignIn={signIn}
+              onSignOut={signOut}
+              error={accountError}
+            />
+          </div>
+        )}
       </div>
       <div className="mt-8 flex w-full justify-center">
         <FrameUploader

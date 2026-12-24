@@ -43,8 +43,8 @@ Users can inspect all framed pictures at a glance in a responsive Visual Grid, m
 
 ## Implementation Decisions
 
-- **Client-Side SPA Architecture**: see [ADR-0001](file:///home/vsy_joey/Framerly/docs/adr/0001-client-side-batch-processing.md).
-- **Two-Tier Rendering Pipeline**: see [ADR-0002](file:///home/vsy_joey/Framerly/docs/adr/0002-two-tier-rendering-pipeline.md).
+- **Client-Side SPA Architecture**: see [ADR-0001](../../adr/0001-client-side-batch-processing.md).
+- **Two-Tier Rendering Pipeline**: see [ADR-0002](../../adr/0002-two-tier-rendering-pipeline.md).
 - **Frame & Aperture Layering**: Framed Pictures are composited by rendering the Picture on the bottom layer and the Frame graphic on the top layer. For transparent PNG frames, the transparent cutout serves as the aperture. For non-standard or opaque frames, an Aperture Calibration bounding rectangle defines the clip and placement bounds.
 - **Auto-Centering Engine**: Combines client-side face/subject detection (lightweight browser model) with geometric optical center fallback. The bounding box of detected faces determines the optimal translation offset to keep subjects centered in the aperture.
 - **Crop Modes**: Supports two fitting strategies:
@@ -77,5 +77,5 @@ Users can inspect all framed pictures at a glance in a responsive Visual Grid, m
 ## Further Notes
 
 - Domain vocabulary is formally documented in [GLOSSARY.md](../../GLOSSARY.md).
-- Architectural rationale for client-side processing is documented in [docs/adr/0001-client-side-batch-processing.md](file:///home/vsy_joey/Framerly/docs/adr/0001-client-side-batch-processing.md).
-- Rationale for the two-tier rendering pipeline is documented in [docs/adr/0002-two-tier-rendering-pipeline.md](file:///home/vsy_joey/Framerly/docs/adr/0002-two-tier-rendering-pipeline.md).
+- Architectural rationale for client-side processing is documented in [docs/adr/0001-client-side-batch-processing.md](../../adr/0001-client-side-batch-processing.md).
+- Rationale for the two-tier rendering pipeline is documented in [docs/adr/0002-two-tier-rendering-pipeline.md](../../adr/0002-two-tier-rendering-pipeline.md).

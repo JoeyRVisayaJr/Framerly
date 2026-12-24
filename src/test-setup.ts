@@ -1,5 +1,11 @@
 import '@testing-library/jest-dom/vitest'
 
+// Tests never reach the hosted tier. Clear the build-time hosted settings so
+// the default Hosted Batch store is null and tests inject the in-memory fake.
+const testEnv = import.meta.env as Record<string, string | undefined>
+delete testEnv.VITE_SUPABASE_URL
+delete testEnv.VITE_SUPABASE_PUBLISHABLE_KEY
+
 // JSDOM does not use native Node Blobs, so Node's native structuredClone
 // (used by fake-indexeddb) treats JSDOM Blobs as plain objects.
 // This shim preserves Blobs and Files across structuredClone in the test environment.

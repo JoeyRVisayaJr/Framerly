@@ -51,3 +51,41 @@ _Avoid_: Photo list, gallery, feed
 **Batch Export**:
 The process of rendering all framed pictures with their exact filenames and packaging them into a downloadable ZIP archive with a live progress bar.
 _Avoid_: Bulk download, zip generation, batch render
+
+### Hosted Sharing
+
+**Organizer**:
+The person who prepares a Batch and its Frame, and may publish it to a Share Link.
+_Avoid_: User, admin, client
+
+**Account**:
+An Organizer's identity in the hosted tier, created by signing in with GitHub or Google.
+_Avoid_: Login, user profile, credential
+
+**Hosted Batch**:
+The cloud record of a Batch: its Display Copies, its Retention Window, and its Share Links.
+_Avoid_: Upload, cloud project, remote batch
+
+**Display Copy**:
+A web-sized Framed Picture stored for a Hosted Batch and used for viewing on screens.
+_Avoid_: Preview, thumbnail, web image
+
+**Share Link**:
+An unguessable, revocable, expiring address that grants read-only access to one Shared Batch.
+_Avoid_: Public URL, invite, link
+
+**Shared Batch**:
+The read-only presentation of a Hosted Batch's Display Copies that a Viewer opens through a Share Link.
+_Avoid_: Gallery, album, public page, feed
+
+**Viewer**:
+A person who opens a Share Link without an Account.
+_Avoid_: Guest, attendee, end user
+
+**Revoke**:
+To make a Share Link stop working immediately, without deleting its Hosted Batch.
+_Avoid_: Deactivate, disable, remove
+
+**Retention Window**:
+The ten days after upload during which a Hosted Batch and its Display Copies remain available before automatic deletion.
+_Avoid_: Expiry period, TTL, grace period

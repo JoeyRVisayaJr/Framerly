@@ -10,11 +10,15 @@ Do not use the synonyms each entry lists as Avoid (e.g. template, cutout,
 mask, photo, gallery). Platform terms (`canvas` element, `Image` object) are
 fine when they refer to the platform, not to the domain concept.
 
+One exception: the README heading and introduction, the page metadata in
+`index.html`, and `public/og.png` may say "photo", because that is the word
+people search for. App UI strings may not.
+
 ## Public API docs
 
 Every exported function and component gets a JSDoc comment stating its
 contract: what it does, what each parameter means, and what it returns.
-Match the style in `src/lib/framing.ts`. Unexported helpers are exempt.
+Match the style in `src/lib/framing/framing.ts`. Unexported helpers are exempt.
 
 ## Tests at seams
 

@@ -2,10 +2,10 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { saveFrame } from './lib/storage'
-import { runBatchExport, type BatchExportResult } from './lib/batchExport'
-import { decodePictureFile } from './lib/pictureDecode'
+import { runBatchExport, type BatchExportResult } from './lib/batch/batchExport'
+import { decodePictureFile } from './lib/picture/pictureDecode'
 
-vi.mock('./lib/pictureDecode', () => ({
+vi.mock('./lib/picture/pictureDecode', () => ({
   decodePictureFile: vi.fn(async (file: File) => ({
     name: file.name,
     width: 800,
@@ -15,15 +15,15 @@ vi.mock('./lib/pictureDecode', () => ({
   })),
 }))
 
-vi.mock('./lib/pictureExport', () => ({
+vi.mock('./lib/picture/pictureExport', () => ({
   downloadFramedPicture: vi.fn(),
   triggerDownloadDefault: vi.fn(),
   renderFramedPictureFile: vi.fn(),
   EXPORT_JPEG_QUALITY: 0.92,
 }))
 
-vi.mock('./lib/batchExport', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('./lib/batchExport')>()
+vi.mock('./lib/batch/batchExport', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./lib/batch/batchExport')>()
   return { ...actual, runBatchExport: vi.fn() }
 })
 

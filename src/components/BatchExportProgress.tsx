@@ -1,4 +1,4 @@
-import type { BatchExportProgressState } from '../lib/batchExport'
+import type { BatchExportProgressState } from '../lib/batch/batchExport'
 
 /** Whether the Batch Export is still rendering or compiling the archive. */
 export type BatchExportPhase = 'rendering' | 'packaging'
