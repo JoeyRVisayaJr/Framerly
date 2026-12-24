@@ -1,6 +1,6 @@
-import { calculateThumbnailSize, isHeicFile } from './batchIngest'
-import type { Size } from './framing'
-import { detectSubject, type FocalPoint } from './subjectDetection'
+import { calculateThumbnailSize, isHeicFile } from '../batch/batchIngest'
+import type { Size } from '../framing/framing'
+import { detectSubject, type FocalPoint } from '../framing/subjectDetection'
 import { extractExifFromBlob, type ExifMetadata } from './exif'
 
 export interface DecodedPicture {

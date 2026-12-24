@@ -8,8 +8,8 @@ import {
   normalizeAdjustment,
   type AdjustmentInput,
   type CropMode,
-} from '../lib/framing'
-import type { BatchPicture } from '../lib/batchState'
+} from '../lib/framing/framing'
+import type { BatchPicture } from '../lib/batch/batchState'
 import type { StoredFrame } from '../lib/storage'
 import { useModalDialog } from '../hooks/useModalDialog'
 

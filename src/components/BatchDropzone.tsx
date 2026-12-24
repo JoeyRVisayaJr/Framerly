@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { collectBatchFiles } from '../lib/batchIngest'
+import { collectBatchFiles } from '../lib/batch/batchIngest'
 
 interface BatchDropzoneProps {
   disabled: boolean

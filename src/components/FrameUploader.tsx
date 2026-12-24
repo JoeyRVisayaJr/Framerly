@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import type { FramePreset, StoredFrame } from '../lib/storage'
-import type { ApertureRect } from '../lib/framing'
+import type { ApertureRect } from '../lib/framing/framing'
 import { ApertureCalibrator } from './ApertureCalibrator'
 import { FramePresetPicker } from './FramePresetPicker'
 import { Tooltip } from './Tooltip'

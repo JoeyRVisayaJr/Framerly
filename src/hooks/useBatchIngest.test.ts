@@ -1,10 +1,10 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { useBatchIngest } from './useBatchIngest'
-import { decodePictureFile, type DecodedPicture } from '../lib/pictureDecode'
+import { decodePictureFile, type DecodedPicture } from '../lib/picture/pictureDecode'
 
-vi.mock('../lib/pictureDecode', () => ({ decodePictureFile: vi.fn() }))
-vi.mock('../lib/exif', () => ({
+vi.mock('../lib/picture/pictureDecode', () => ({ decodePictureFile: vi.fn() }))
+vi.mock('../lib/picture/exif', () => ({
   extractExifFromBlob: vi.fn(async () => ({
     segment: null,
     metadata: {

@@ -2,9 +2,9 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { defaultFramePresetStore, saveFrame } from './lib/storage'
-import { downloadFramedPicture } from './lib/pictureExport'
+import { downloadFramedPicture } from './lib/picture/pictureExport'
 
-vi.mock('./lib/pictureDecode', () => ({
+vi.mock('./lib/picture/pictureDecode', () => ({
   decodePictureFile: vi.fn(async (file: File) => ({
     name: file.name,
     width: 800,
@@ -14,7 +14,7 @@ vi.mock('./lib/pictureDecode', () => ({
   })),
 }))
 
-vi.mock('./lib/pictureExport', () => ({
+vi.mock('./lib/picture/pictureExport', () => ({
   downloadFramedPicture: vi.fn(),
 }))
 

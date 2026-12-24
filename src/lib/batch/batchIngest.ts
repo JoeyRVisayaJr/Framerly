@@ -1,4 +1,4 @@
-import type { Size } from './framing'
+import type { Size } from '../framing/framing'
 
 /** Longest edge in pixels for lightweight Batch preview thumbnails. */
 export const THUMBNAIL_MAX_EDGE = 800

@@ -5,8 +5,8 @@ import {
   resizeApertureHandle,
   validateAperture,
   type CalibrationHandle,
-} from '../lib/calibration'
-import type { ApertureRect } from '../lib/framing'
+} from '../lib/framing/calibration'
+import type { ApertureRect } from '../lib/framing/framing'
 import type { StoredFrame } from '../lib/storage'
 
 export interface ApertureCalibratorProps {

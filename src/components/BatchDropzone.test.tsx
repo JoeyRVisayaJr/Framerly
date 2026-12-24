@@ -1,10 +1,10 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { BatchDropzone } from './BatchDropzone'
-import { collectBatchFiles } from '../lib/batchIngest'
+import { collectBatchFiles } from '../lib/batch/batchIngest'
 
-vi.mock('../lib/batchIngest', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../lib/batchIngest')>()),
+vi.mock('../lib/batch/batchIngest', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/batch/batchIngest')>()),
   collectBatchFiles: vi.fn(),
 }))
 

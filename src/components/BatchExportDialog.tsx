@@ -1,6 +1,6 @@
 import { useCallback, useId, useRef, useState } from 'react'
-import { defaultArchiveName, sanitizeArchiveName } from '../lib/batchExport'
-import type { PictureExportFormat } from '../lib/exportFormat'
+import { defaultArchiveName, sanitizeArchiveName } from '../lib/batch/batchExport'
+import type { PictureExportFormat } from '../lib/picture/exportFormat'
 import { useModalDialog } from '../hooks/useModalDialog'
 
 export interface BatchExportDialogProps {

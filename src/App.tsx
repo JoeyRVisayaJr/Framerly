@@ -6,16 +6,16 @@ import { BatchExportDialog } from './components/BatchExportDialog'
 import { BatchExportProgress } from './components/BatchExportProgress'
 import { FrameUploader } from './components/FrameUploader'
 import { VisualGrid } from './components/VisualGrid'
-import type { AdjustmentInput, CropMode } from './lib/framing'
-import { downloadFramedPicture } from './lib/pictureExport'
+import type { AdjustmentInput, CropMode } from './lib/framing/framing'
+import { downloadFramedPicture } from './lib/picture/pictureExport'
 import {
   runBatchExport,
   type BatchExportFailure,
   type BatchExportProgressState,
   type BatchExportResult,
-} from './lib/batchExport'
-import type { PictureExportFormat } from './lib/exportFormat'
-import { isReadyPicture } from './lib/batchState'
+} from './lib/batch/batchExport'
+import type { PictureExportFormat } from './lib/picture/exportFormat'
+import { isReadyPicture } from './lib/batch/batchState'
 import { useBatchIngest } from './hooks/useBatchIngest'
 import { useFrameManager } from './hooks/useFrameManager'
 import { useHostedAccount } from './hooks/useHostedAccount'

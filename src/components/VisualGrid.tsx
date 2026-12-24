@@ -4,8 +4,8 @@ import {
   calculatePreviewTransform,
   calculateCoverObjectPosition,
   type CropMode,
-} from '../lib/framing'
-import type { BatchPicture } from '../lib/batchState'
+} from '../lib/framing/framing'
+import type { BatchPicture } from '../lib/batch/batchState'
 import { Tooltip } from './Tooltip'
 
 interface VisualGridProps {

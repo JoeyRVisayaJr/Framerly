@@ -1,7 +1,7 @@
-import type { PictureExportFormat } from './exportFormat'
-import type { AdjustmentInput, CropMode } from './framing'
-import type { StoredFrame } from './storage'
-import type { FocalPoint } from './subjectDetection'
+import type { PictureExportFormat } from '../picture/exportFormat'
+import type { AdjustmentInput, CropMode } from '../framing/framing'
+import type { StoredFrame } from '../storage'
+import type { FocalPoint } from '../framing/subjectDetection'
 
 /** One full-resolution render request sent to the Batch Export Worker. */
 export interface WorkerRenderRequest {

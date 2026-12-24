@@ -4,11 +4,11 @@ import App from './App'
 import { createInMemoryHostedBatchStore } from './lib/hosted'
 import { defaultFramePresetStore } from './lib/storage'
 
-vi.mock('./lib/pictureDecode', () => ({
+vi.mock('./lib/picture/pictureDecode', () => ({
   decodePictureFile: vi.fn(),
 }))
 
-vi.mock('./lib/pictureExport', () => ({
+vi.mock('./lib/picture/pictureExport', () => ({
   downloadFramedPicture: vi.fn(),
 }))
 

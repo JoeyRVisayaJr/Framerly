@@ -1,10 +1,10 @@
-import { renderFramedPicture, type AdjustmentInput, type CropMode, type PictureSource, type Size } from './framing'
-import type { StoredFrame } from './storage'
+import { renderFramedPicture, type AdjustmentInput, type CropMode, type PictureSource, type Size } from '../framing/framing'
+import type { StoredFrame } from '../storage'
 import { convertHeicFile } from './pictureDecode'
-import { isHeicFile } from './batchIngest'
+import { isHeicFile } from '../batch/batchIngest'
 import { exportEncodeOptions, type PictureExportFormat } from './exportFormat'
 import { extractExifFromBlob, injectExifIntoBlob } from './exif'
-import type { FocalPoint } from './subjectDetection'
+import type { FocalPoint } from '../framing/subjectDetection'
 
 export { EXPORT_JPEG_QUALITY } from './exportFormat'
 

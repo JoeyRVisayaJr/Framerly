@@ -14,7 +14,7 @@ fine when they refer to the platform, not to the domain concept.
 
 Every exported function and component gets a JSDoc comment stating its
 contract: what it does, what each parameter means, and what it returns.
-Match the style in `src/lib/framing.ts`. Unexported helpers are exempt.
+Match the style in `src/lib/framing/framing.ts`. Unexported helpers are exempt.
 
 ## Tests at seams
 

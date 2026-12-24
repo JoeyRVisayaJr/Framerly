@@ -1,6 +1,6 @@
-import { DEFAULT_ADJUSTMENT, normalizeAdjustment, type Adjustment, type AdjustmentInput } from './framing'
-import type { FocalPoint } from './subjectDetection'
-import type { ExifMetadata } from './exif'
+import { DEFAULT_ADJUSTMENT, normalizeAdjustment, type Adjustment, type AdjustmentInput } from '../framing/framing'
+import type { FocalPoint } from '../framing/subjectDetection'
+import type { ExifMetadata } from '../picture/exif'
 
 export type BatchPictureStatus = 'loading' | 'ready' | 'error'
 

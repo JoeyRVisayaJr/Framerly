@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { ApertureRect } from '../lib/framing'
+import type { ApertureRect } from '../lib/framing/framing'
 import {
   clearFrame,
   dataUrlToBlob,

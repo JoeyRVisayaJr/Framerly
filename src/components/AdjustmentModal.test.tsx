@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { AdjustmentModal } from './AdjustmentModal'
-import type { BatchPicture } from '../lib/batchState'
+import type { BatchPicture } from '../lib/batch/batchState'
 import type { StoredFrame } from '../lib/storage'
 
 /**

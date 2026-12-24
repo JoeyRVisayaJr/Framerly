@@ -1,15 +1,15 @@
 import { useCallback, useRef, useState } from 'react'
-import { filterPictureFiles } from '../lib/batchIngest'
+import { filterPictureFiles } from '../lib/batch/batchIngest'
 import {
   batchReducer,
   type BatchPicture,
   type BatchState,
-} from '../lib/batchState'
-import { decodePictureFile } from '../lib/pictureDecode'
-import { extractExifFromBlob } from '../lib/exif'
-import { DEFAULT_ADJUSTMENT, type AdjustmentInput } from '../lib/framing'
+} from '../lib/batch/batchState'
+import { decodePictureFile } from '../lib/picture/pictureDecode'
+import { extractExifFromBlob } from '../lib/picture/exif'
+import { DEFAULT_ADJUSTMENT, type AdjustmentInput } from '../lib/framing/framing'
 
-export type { BatchPicture, BatchPictureStatus } from '../lib/batchState'
+export type { BatchPicture, BatchPictureStatus } from '../lib/batch/batchState'
 
 type DecodedPictureResult = Awaited<ReturnType<typeof decodePictureFile>>
 

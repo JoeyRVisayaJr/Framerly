@@ -5,7 +5,7 @@ import {
   type BatchPicture,
   type BatchState,
 } from './batchState'
-import { DEFAULT_ADJUSTMENT } from './framing'
+import { DEFAULT_ADJUSTMENT } from '../framing/framing'
 
 function ready(name: string): Omit<BatchPicture, 'adjustment'> {
   return {

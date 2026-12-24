@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('./pictureExport', () => ({
+vi.mock('../picture/pictureExport', () => ({
   renderFramedPictureFile: vi.fn(),
   triggerDownloadDefault: vi.fn(),
 }))
 
-vi.mock('./exif', () => ({
+vi.mock('../picture/exif', () => ({
   extractExifFromBlob: vi.fn(async () => ({ segment: null, metadata: {} })),
   injectExifIntoBlob: vi.fn(async (blob: Blob) => blob),
 }))
@@ -16,7 +16,7 @@ import {
   createWorkerPictureRenderer,
   type RenderPictureJob,
 } from './batchExport'
-import { renderFramedPictureFile } from './pictureExport'
+import { renderFramedPictureFile } from '../picture/pictureExport'
 
 type Listener = (event: { message?: string; data?: unknown }) => void
 

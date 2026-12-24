@@ -10,9 +10,9 @@ import {
   type RenderPictureJob,
   type ZipArchiveWriter,
 } from './batchExport'
-import type { StoredFrame } from './storage'
+import type { StoredFrame } from '../storage'
 
-vi.mock('./exif', () => ({
+vi.mock('../picture/exif', () => ({
   extractExifFromBlob: vi.fn(async () => ({ segment: null, metadata: {} })),
   injectExifIntoBlob: vi.fn(async (blob: Blob) => blob),
 }))

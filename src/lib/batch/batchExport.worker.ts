@@ -1,6 +1,6 @@
-import { exportEncodeOptions } from './exportFormat'
-import { injectExifIntoBlob } from './exif'
-import { renderFramedPicture } from './framing'
+import { exportEncodeOptions } from '../picture/exportFormat'
+import { injectExifIntoBlob } from '../picture/exif'
+import { renderFramedPicture } from '../framing/framing'
 import type { WorkerRenderRequest, WorkerRenderResponse } from './batchExportProtocol'
 
 interface WorkerScope {

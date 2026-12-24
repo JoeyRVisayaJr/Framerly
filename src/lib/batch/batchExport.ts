@@ -1,11 +1,11 @@
 import { isHeicFile } from './batchIngest'
-import { convertHeicFile } from './pictureDecode'
-import { renderFramedPictureFile, triggerDownloadDefault } from './pictureExport'
-import type { PictureExportFormat } from './exportFormat'
-import type { AdjustmentInput, CropMode } from './framing'
-import type { StoredFrame } from './storage'
-import { extractExifFromBlob } from './exif'
-import type { FocalPoint } from './subjectDetection'
+import { convertHeicFile } from '../picture/pictureDecode'
+import { renderFramedPictureFile, triggerDownloadDefault } from '../picture/pictureExport'
+import type { PictureExportFormat } from '../picture/exportFormat'
+import type { AdjustmentInput, CropMode } from '../framing/framing'
+import type { StoredFrame } from '../storage'
+import { extractExifFromBlob } from '../picture/exif'
+import type { FocalPoint } from '../framing/subjectDetection'
 import type { WorkerRenderRequest, WorkerRenderResponse } from './batchExportProtocol'
 
 /** The smallest archive surface the Batch Export needs; swap implementations without touching the pipeline. */
